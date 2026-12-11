@@ -19,23 +19,23 @@ while ~feof(file)
     % start of ephemeris
     if contains(line, '$$SOE')
         inData = true;
-        continue;
+        continue
     end
 
     % end of ephemeris
     if contains(line, '$$EOE')
-        break;
+        break
     end
 
     if ~inData || isempty(line)
-        continue;
+        continue
     end
 
     % separate horizons columns
     fields = strsplit(line, ',');
 
     if numel(fields) < 8
-        continue;
+        continue
     end
 
     % convert jd to number
@@ -55,28 +55,28 @@ while ~feof(file)
 
 end
 
-fclose(file);
+fclose(file)
 
 
 % Check trajectory
 
 if isempty(jd_tdb)
-    error('No valid ephemeris data found.');
+    error('No valid ephemeris data found.')
 end
 
 if size(state,2) ~= 6
-    error('State array must have six columns.');
+    error('State array must have six columns.')
 end
 
 if any(diff(jd_tdb) <= 0)
-    error('Time vector must be increasing.');
+    error('Time vector must be increasing.')
 end
 
 
-fprintf('Number of ephemeris points: %d\n', length(jd_tdb));
+fprintf('Number of ephemeris points: %d\n', length(jd_tdb))
 
-fprintf('First JD: %.6f\n', jd_tdb(1));
-fprintf('Last JD:   %.6f\n', jd_tdb(end));
+fprintf('First JD: %.6f\n', jd_tdb(1))
+fprintf('Last JD:   %.6f\n', jd_tdb(end))
 
 disp('First state:')
 disp(state(1,:))
@@ -86,6 +86,6 @@ disp(state(end,:))
 
 % Save EXOSIMS-ready file
 
-save(outputFile, 'jd_tdb', 'state');
+save(outputFile, 'jd_tdb', 'state')
 
-fprintf('\nSaved EXOSIMS trajectory: %s\n', outputFile);
+fprintf('\nSaved EXOSIMS trajectory: %s\n', outputFile)
